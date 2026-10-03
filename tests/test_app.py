@@ -142,9 +142,9 @@ class TestSanitiseCmdNewPatterns:
 
     def test_naked_hex_40_char(self):
         """The Gitea-token shape we saw in session: 40-char hex, no prefix."""
-        cmd = "rtk proxy curl -H 'Authorization: token 81d89def1444595593923933845b56581a3aa8a3' gitea"
+        cmd = "rtk proxy curl -H 'Authorization: token 0123456789abcdef0123456789abcdef01234567' gitea"
         result = app._sanitise_cmd(cmd)
-        assert "81d89def1444595593923933845b56581a3aa8a3" not in result
+        assert "0123456789abcdef0123456789abcdef01234567" not in result
 
     def test_naked_hex_32_char(self):
         cmd = "echo abcdef01234567890abcdef0123456789"
